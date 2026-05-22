@@ -235,9 +235,10 @@ INSERT INTO t_agent_config (agent_code, agent_name, description, temperature, to
 输入格式通常是"地市+姓名"，如"苏州任丽华"表示地市=苏州，姓名=任丽华，任何空格或非中文都视为连接符
 每一行是一次签到，如果没有地市前缀，city字段留空
 只输出JSON数组：[{"name":"姓名","city":"地市"}]', 
-'{content}', 2048),
+'{content}', 2048);
 
 -- 转培记录识别智能体
+INSERT INTO t_agent_config (agent_code, agent_name, description, temperature, top_p, repetition_penalty, system_prompt, user_prompt, max_tokens) VALUES
 ('training_parser', '转培记录识别', '从表格文本中提取培训记录信息', 0.00, 0.10, 1.00,
 '从表格文本中提取培训记录信息。
 江苏省地市：南京、苏州、无锡、常州、镇江、扬州、泰州、南通、盐城、淮安、连云港、徐州、宿迁
@@ -251,7 +252,7 @@ INSERT INTO t_agent_config (agent_code, agent_name, description, temperature, to
 时间格式处理：
 - 转换为当年日期，格式为yyyy-MM-dd
 只输出JSON数组：[{"city":"","organizer":"","trainingContent":"","trainingTime":"","coverageCount":""}]',
-'{content}', 2048),
+'{content}', 2048);
 
 -- =============================================
 -- MySQL 配置建议

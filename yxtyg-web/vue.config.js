@@ -1,5 +1,7 @@
 const { defineConfig } = require('@vue/cli-service')
 
+const apiProxyTarget = process.env.API_PROXY_TARGET || 'http://localhost:10010'
+
 module.exports = defineConfig({
   transpileDependencies: true,
   lintOnSave: false,
@@ -7,7 +9,7 @@ module.exports = defineConfig({
     port: 10011,
     proxy: {
       '/api': {
-        target: 'http://localhost:10010',
+        target: apiProxyTarget,
         changeOrigin: true
       }
     }

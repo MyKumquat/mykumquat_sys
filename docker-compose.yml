@@ -1,0 +1,60 @@
+name: yxtyg-local
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: yxtyg-mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: yxtyg_db
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - yxtyg_mysql_data:/var/lib/mysql
+      - ./yxtyg-admin/src/main/resources/db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./yxtyg-admin
+    container_name: yxtyg-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/yxtyg_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: "123456"
+      LOGGING_FILE_PATH: /tmp/yxtyg-logs
+      LOGGING_FILE_NAME: /tmp/yxtyg-logs/yxtyg-admin.log
+      VECTOR_STORE_PATH: /data/vectors
+      TZ: Asia/Shanghai
+    ports:
+      - "10010:10010"
+    volumes:
+      - yxtyg_vector_data:/data/vectors
+
+  frontend:
+    build:
+      context: ./yxtyg-web
+    container_name: yxtyg-frontend
+    depends_on:
+      - backend
+    environment:
+      API_PROXY_TARGET: http://backend:10010
+      HOST: 0.0.0.0
+      TZ: Asia/Shanghai
+    ports:
+      - "10011:10011"
+
+volumes:
+  yxtyg_mysql_data:
+  yxtyg_vector_data:

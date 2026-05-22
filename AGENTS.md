@@ -11,6 +11,14 @@
 - `docs`：初始化文档、SQL 脚本、开发规范
 - `data/vectors`：本地向量数据
 
+## 1.1 上下文索引
+
+- 业务背景、角色、核心流程、功能范围：`docs/business-context.md`
+- 本地容器化启动方式：`docs/local-dev-docker.md`
+- 前端布局规范：`docs/frontend-layout-guidelines.md`
+
+需要理解业务上下文时，先阅读 `docs/business-context.md`，再进入具体模块代码。
+
 ## 2. 总体原则
 
 - 优先做小步、可验证、低回归风险的改动，不做无边界重写
