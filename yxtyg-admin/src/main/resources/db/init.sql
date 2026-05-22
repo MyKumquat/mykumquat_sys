@@ -201,7 +201,32 @@ CREATE TABLE t_embedding_config (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='向量化模型配置表';
 
 -- =============================================
--- 10. 智能体配置表
+-- 10. 工作量核定需求表
+-- =============================================
+DROP TABLE IF EXISTS t_workload_requirement;
+CREATE TABLE t_workload_requirement (
+    id BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+    requirement_name VARCHAR(200) NOT NULL COMMENT '需求名称',
+    requirement_desc TEXT DEFAULT NULL COMMENT '需求描述',
+    product_manager VARCHAR(50) NOT NULL COMMENT '产品经理',
+    belonging_system VARCHAR(100) NOT NULL COMMENT '归属系统',
+    initial_workload DECIMAL(10,2) NOT NULL COMMENT '初核工作量（人天）',
+    initial_amount DECIMAL(12,2) DEFAULT NULL COMMENT '初核金额（元）',
+    final_workload DECIMAL(10,2) DEFAULT NULL COMMENT '最终核定工作量（人天）',
+    reduced_workload DECIMAL(10,2) DEFAULT NULL COMMENT '核减工作量（人天）',
+    status VARCHAR(20) NOT NULL DEFAULT '待填写' COMMENT '需求状态',
+    remark VARCHAR(500) DEFAULT NULL COMMENT '备注',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (id),
+    KEY idx_status (status),
+    KEY idx_product_manager (product_manager),
+    KEY idx_belonging_system (belonging_system),
+    KEY idx_update_time (update_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='工作量核定需求表';
+
+-- =============================================
+-- 11. 智能体配置表
 -- =============================================
 DROP TABLE IF EXISTS t_agent_config;
 CREATE TABLE t_agent_config (

@@ -52,6 +52,10 @@
               <i class="el-icon-document"></i>
               <span>需求提单</span>
             </el-menu-item>
+            <el-menu-item index="/workload">
+              <i class="el-icon-s-check"></i>
+              <span>工作量核定</span>
+            </el-menu-item>
             <el-menu-item index="/review">
               <i class="el-icon-edit-outline"></i>
               <span>评审统计</span>

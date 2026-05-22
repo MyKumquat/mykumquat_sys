@@ -39,6 +39,12 @@ const routes = [
     meta: { title: '需求提单' }
   },
   {
+    path: '/workload',
+    name: 'Workload',
+    component: () => import('../views/Workload.vue'),
+    meta: { title: '工作量核定' }
+  },
+  {
     path: '/model-config',
     name: 'ModelConfig',
     component: () => import('../views/ModelConfig.vue'),
